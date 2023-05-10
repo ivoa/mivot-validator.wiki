@@ -1,1 +1,3 @@
-Welcome to the mivot-validator wiki!
+# Wiki pages
+
+- [**Snippet Generator**](https://github.com/ivoa/mivot-validator/wiki/Snippet-Generation)

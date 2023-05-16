@@ -158,7 +158,7 @@ Let's assume that we have any snippet or mapping block which is incomplete becau
 To generate a snippet with fully concrete classes instanciates, we can use the following command:
 
 ```bash
-mivot-snippet-instance coords:TimeSys ~ coords.TimeSys.example
+mivot-snippet-instance coords:TimeSys my/output/directory coords.TimeSys.example
 ```
 
 Here I want to generate a snippet for `coords:TimeSys` which will be stored in my home directory, and named `coords.TimeSys.example.xml`.
@@ -223,6 +223,6 @@ Here is the output content:
 
 Note that if you don't want the script to ask for any input, you can use the optional argument `classes_list` of the command to provide the list of concrete classes to use as the following:
 ```bash
-mivot-snippet-instance coords:TimeSys ~ coords.TimeSys.example [coords:StdRefLocation,coords:StdRefLocation]
+mivot-snippet-instance coords:TimeSys my/output/directory coords.TimeSys.example [coords:StdRefLocation,coords:StdRefLocation]
 ```
 > The format of the argument is strict and is at this format: [class1,class2,...] If the class is not found within the list of any authorized classes for the generic one or the list doesn't provide any more classes, the program will ask for replacement.

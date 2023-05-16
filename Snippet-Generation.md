@@ -4,11 +4,11 @@
 
 1. [Foreword](#Foreword)
 2. [How to use](#How-to-use)
-     - [Generic snippets](#Generic-snippets)
-     - [Concrete snippets](#Concrete-snippets)
+     - [Model snippets](#Generic-snippets)
+     - [Instance snippets](#Concrete-snippets)
 3. [Examples](#Examples)
-     - [Generic snippets](#Generic-snippets-1)
-     - [Concrete snippets](#Concrete-snippets-1)
+     - [Model snippets](#Generic-snippets-1)
+     - [Instance snippets](#Concrete-snippets-1)
           - [Method 1](#with-user-input)
           - [Method 2](#one-action-generation)
 ## Foreword
@@ -33,25 +33,25 @@ There are two types of snippet generators:
 > First of all, make sure you have correctly installed the `mivot-validator` package, if it is not the case please consult [this page](https://github.com/ivoa/mivot-validator/blob/main/README.md#installation)
 
 
-### Generic Snippets
+### Model Snippets
 The command to run the script is the following:
 ```bash
-mivot-snippet-generic [path]
+mivot-snippet-model [path]
 ```
 
 Here, the `path` argument represent any vodml-model XML file as absolute path or URL.
 If you need further information just typing the command without any arguments will prompt the following text : 
 ```
-USAGE: mivot-snippet-generic [path]
+USAGE: mivot-snippet-model [path]
    Create MIVOT snippets from VODML files
    path: either a simple file to any VODML-Model or an url
    exit status: 0 in case of success, 1 otherwise
 ```
 
-### Concrete Snippets
+### Instance Snippets
 The command to run the script is the following:
 ```bash
-mivot-snippet-concrete [class_name] [output_dir] [output_name] <classes_list>
+mivot-snippet-instance [class_name] [output_dir] [output_name] <classes_list>
 ```
 
 The arguments represents:
@@ -62,7 +62,7 @@ The arguments represents:
 
 If you need further information just typing the command without any arguments will prompt the following text : 
 ```
-USAGE: mivot-snippet-concrete [class_name] [output_dir] [output_name] <classes_list>
+USAGE: mivot-snippet-instance [class_name] [output_dir] [output_name] <classes_list>
    Create MIVOT snippets from VODML files
    :class_name: either a absolute file path to any MIVOT mapping class or just a class name as model:Class
    :output_dir: path to the choosen output directory
@@ -73,7 +73,7 @@ USAGE: mivot-snippet-concrete [class_name] [output_dir] [output_name] <classes_l
 
 ## Examples
 
-### Generic snippets
+### Model Snippets
 
 Let's consider that we want to generate code snippets for all object types of the Coordinates model:
 
@@ -81,7 +81,7 @@ Let's consider that we want to generate code snippets for all object types of th
 
 - Then write the command : 
 ```bash
-mivot-snippet-generic https://ivoa.net/xml/VODML/Coords-v1.0.vo-dml.xml
+mivot-snippet-model https://ivoa.net/xml/VODML/Coords-v1.0.vo-dml.xml
 ```
 
 If everything goes right, you will get the following message : 
@@ -135,7 +135,7 @@ Here is the result of the `coords.TimeSys.xml` snippet:
 
 > As you can see, all the abstract classes instances are not complete, for further explanation, see this example.
 
-### Concrete snippets
+### Instance snippets
 
 #### With user input
 Let's assume that we have any snippet or mapping block which is incomplete because some instances of abstract classes are not concretely specified, such as the `coords.TimeSys.xml` saw before : 
@@ -158,7 +158,7 @@ Let's assume that we have any snippet or mapping block which is incomplete becau
 To generate a snippet with fully concrete classes instanciates, we can use the following command:
 
 ```bash
-mivot-snippet-concrete coords:TimeSys ~ coords.TimeSys.example
+mivot-snippet-instance coords:TimeSys ~ coords.TimeSys.example
 ```
 
 Here I want to generate a snippet for `coords:TimeSys` which will be stored in my home directory, and named `coords.TimeSys.example.xml`.
@@ -223,6 +223,6 @@ Here is the output content:
 
 Note that if you don't want the script to ask for any input, you can use the optional argument `classes_list` of the command to provide the list of concrete classes to use as the following:
 ```bash
-mivot-snippet-concrete coords:TimeSys ~ coords.TimeSys.example [coords:StdRefLocation,coords:StdRefLocation]
+mivot-snippet-instance coords:TimeSys ~ coords.TimeSys.example [coords:StdRefLocation,coords:StdRefLocation]
 ```
 > The format of the argument is strict and is at this format: [class1,class2,...] If the class is not found within the list of any authorized classes for the generic one or the list doesn't provide any more classes, the program will ask for replacement.

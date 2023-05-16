@@ -4,11 +4,11 @@
 
 1. [Foreword](#Foreword)
 2. [How to use](#How-to-use)
-     - [Model snippets](#Generic-snippets)
-     - [Instance snippets](#Concrete-snippets)
+     - [Model snippets](#Model-snippets)
+     - [Instance snippets](#Instance-snippets)
 3. [Examples](#Examples)
-     - [Model snippets](#Generic-snippets-1)
-     - [Instance snippets](#Concrete-snippets-1)
+     - [Model snippets](#Model-snippets-1)
+     - [Instance snippets](#instance-snippets-1)
           - [Method 1](#with-user-input)
           - [Method 2](#one-action-generation)
 ## Foreword

@@ -221,8 +221,14 @@ Here is the output content:
 ```
 #### One action generation
 
-Note that if you don't want the script to ask for any input, you can use the optional argument `classes_list` of the command to provide the list of concrete classes to use as the following:
+Note that if you don't want the script to ask for any input, you can use the optional argument `-cc` of the command to provide the list of concrete classes to use as the following:
 ```bash
-mivot-snippet-instance coords:TimeSys my/output/directory coords.TimeSys.example [coords:StdRefLocation,coords:StdRefLocation]
+mivot-snippet-instance coords:TimeSys my/output/directory coords.TimeSys.example --cc dmrole=coords:TimeFrame.refPosition,context=coords:TimeSys,dmtype=coords:RefLocation,class=coords:StdRefLocation -cc dmrole=coords:TimeFrame.refDirection
+,context=coords:TimeSys,dmtype=coords:RefLocation,class=coords:StdRefLocation
 ```
-> The format of the argument is strict and is at this format: [class1,class2,...] If the class is not found within the list of any authorized classes for the generic one or the list doesn't provide any more classes, the program will ask for replacement.
+> The `-cc` or `--concrete-class` flag is used to tell the program which concrete class it have to replace the abstract one given by `dmtype` which is contained in `context` with the role `dmrole`. We use the flag each time we have an abstract class to replace in our program.
+
+If you need help consider running the following command:
+```bash
+mivot-snippet-instance -h
+```

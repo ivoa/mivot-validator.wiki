@@ -223,8 +223,7 @@ Here is the output content:
 
 Note that if you don't want the script to ask for any input, you can use the optional argument `-cc` of the command to provide the list of concrete classes to use as the following:
 ```bash
-mivot-snippet-instance coords:TimeSys my/output/directory coords.TimeSys.example --cc dmrole=coords:TimeFrame.refPosition,context=coords:TimeSys,dmtype=coords:RefLocation,class=coords:StdRefLocation -cc dmrole=coords:TimeFrame.refDirection
-,context=coords:TimeSys,dmtype=coords:RefLocation,class=coords:StdRefLocation
+mivot-snippet-instance coords:TimeSys my/output/directory coords.TimeSys.example --cc dmrole=coords:TimeFrame.refPosition,context=coords:TimeSys,dmtype=coords:RefLocation,class=coords:StdRefLocation -cc dmrole=coords:TimeFrame.refDirection,context=coords:TimeSys,dmtype=coords:RefLocation,class=coords:StdRefLocation
 ```
 > The `-cc` or `--concrete-class` flag is used to tell the program which concrete class it have to replace the abstract one given by `dmtype` which is contained in `context` with the role `dmrole`. We use the flag each time we have an abstract class to replace in our program.
 

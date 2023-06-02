@@ -19,11 +19,11 @@ The snippet generators are designed for this purpose.
 
 There are two types of snippet generators:
 
-- The generic snippet generator, which will allow, for a given model, to generate all types of non-abstract objects found in it.
+- The model snippet generator, which will allow, for a given model, to generate all types of non-abstract objects found in it.
 
 > This can be useful to have a view of the model directly formatted in MIVOT, and to use it to complete a mapping already started.
 
-- The concrete snippet generator, which for a given concrete class name, will generate a snippet usable according to the concrete classes chosen when creating it ([see Examples](#Concrete-snippets-1))
+- The instance snippet generator, which for a given concrete class name, will generate a snippet usable according to the concrete classes chosen when creating it ([see Examples](#instance-snippets-1))
 
 > This can be used to complete a template in a mapping block.
 

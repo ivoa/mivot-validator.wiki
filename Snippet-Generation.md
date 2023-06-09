@@ -59,16 +59,26 @@ The arguments represents:
 * `output_dir`: A mandatory argument which specify the location of the next generated snippet, as an absolute path.
 * `output_name`: A mandatory argument which specify the name of the next generated snippet (extension of the file is not mandatory)
 * `classes_list`: An optional argument which specify list of concrete classes which will replace the abstract classes in their order of appearance, so be sure to think in advance about the different encounters of abstract classes in the snippet you want to generate. (For more details please see [this example](#one-action-generation))
+> **Be aware that each concrete_class described as an optional argument `classes_list` must be entered in THE ORDER in which the mapping occurs, so be sure to read up on the subject beforehand, or try to generate a snippet without this argument. 
+You should also be aware that if you don't have a dmrole to fill in, the syntax `dmrole=` without any text following the `=` is valid.**
 
-If you need further information just typing the command without any arguments will prompt the following text : 
+If you need further information just typing the command `mivot-snippet-instance -h` will prompt the following text : 
 ```
-USAGE: mivot-snippet-instance [class_name] [output_dir] [output_name] <classes_list>
-   Create MIVOT snippets from VODML files
-   :class_name: either a absolute file path to any MIVOT mapping class or just a class name as model:Class
-   :output_dir: path to the choosen output directory
-   :output_name: name of the output file (no need to put the extension at the end of it)
-   :classes_list: [OPTIONAL] list of classes to be included in the snippet, it will prevent the script to ask for the user input if given.
-   exit status: 0 in case of success, 1 otherwise
+usage: mivot-snippet-instance [-h] [-cc [classes_list]] [class_name] [output_dir] [output_name]
+
+Create MIVOT snippets from VODML files
+
+positional arguments:
+  class_name            either a absolute file path to any MIVOT mapping class or just a class name as model:Class
+  output_dir            path to the choosen output directory
+  output_name           name of the output file (no need to put the extension at the end of it)
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -cc [classes_list], --concrete-class [classes_list]
+                        [OPTIONAL] list of classes to be included in the snippet, it will prevent the script to ask for the user input if given. Syntax is :
+                        dmrole=model:Type.role,context=model:ParentType,dmtype=model:Type,class=model:Type
+
 ```
 
 ## Examples
@@ -158,7 +168,7 @@ Let's assume that we have any snippet or mapping block which is incomplete becau
 To generate a snippet with fully concrete classes instanciates, we can use the following command:
 
 ```bash
-mivot-snippet-instance coords:TimeSys my/output/directory coords.TimeSys.example
+mivot-snippet-instance coords:TimeSys `pwd` coords.TimeSys.example
 ```
 
 Here I want to generate a snippet for `coords:TimeSys` which will be stored in my home directory, and named `coords.TimeSys.example.xml`.
@@ -223,9 +233,14 @@ Here is the output content:
 
 Note that if you don't want the script to ask for any input, you can use the optional argument `-cc` of the command to provide the list of concrete classes to use as the following:
 ```bash
-mivot-snippet-instance coords:TimeSys my/output/directory coords.TimeSys.example --cc dmrole=coords:TimeFrame.refPosition,context=coords:TimeSys,dmtype=coords:RefLocation,class=coords:StdRefLocation -cc dmrole=coords:TimeFrame.refDirection,context=coords:TimeSys,dmtype=coords:RefLocation,class=coords:StdRefLocation
+mivot-snippet-instance coords:TimeSys `pwd` coords.TimeSys.example \
+    -cc dmrole=coords:TimeFrame.refPosition,context=coords:TimeSys,dmtype=coords:RefLocation,class=coords:StdRefLocation \
+    -cc dmrole=coords:TimeFrame.refDirection,context=coords:TimeSys,dmtype=coords:RefLocation,class=coords:StdRefLocation
 ```
 > The `-cc` or `--concrete-class` flag is used to tell the program which concrete class it have to replace the abstract one given by `dmtype` which is contained in `context` with the role `dmrole`. We use the flag each time we have an abstract class to replace in our program.
+Here, the abstract class of type coords:RefLocation playing the role coords:TimeFrame.refDirection 
+within the class coords:TimeSys will be replaced with an instance of type coords:StdRefLocation.
+> If any of the given information is invalid or incoherent within the model, a warning message will be displayed and the [user input](#with-user-input) behavior will be used
 
 If you need help consider running the following command:
 ```bash

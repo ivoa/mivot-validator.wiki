@@ -62,6 +62,8 @@ The arguments represents:
 > **Be aware that each concrete_class described as an optional argument `classes_list` must be entered in THE ORDER in which the mapping occurs, so be sure to read up on the subject beforehand, or try to generate a snippet without this argument. 
 You should also be aware that if you don't have a dmrole to fill in, the syntax `dmrole=` without any text following the `=` is valid.**
 
+> Please note that to add the same instance several times to a collection of abstract instances, you need to use the `classes_list` argument as many times as you want to add it. In the same case, note that if an instance has a multiplicity of 0, the presence of invalid information in the mapping order in the `classes_list` arguments will be interpreted as the non-presence of that instance. 
+
 If you need further information just typing the command `mivot-snippet-instance -h` will prompt the following text : 
 ```
 usage: mivot-snippet-instance [-h] [-cc [classes_list]] [class_name] [output_dir] [output_name]
@@ -78,7 +80,6 @@ optional arguments:
   -cc [classes_list], --concrete-class [classes_list]
                         [OPTIONAL] list of classes to be included in the snippet, it will prevent the script to ask for the user input if given. Syntax is :
                         dmrole=model:Type.role,context=model:ParentType,dmtype=model:Type,class=model:Type
-
 ```
 
 ## Examples
@@ -240,6 +241,7 @@ mivot-snippet-instance coords:TimeSys `pwd` coords.TimeSys.example \
 > The `-cc` or `--concrete-class` flag is used to tell the program which concrete class it have to replace the abstract one given by `dmtype` which is contained in `context` with the role `dmrole`. We use the flag each time we have an abstract class to replace in our program.
 Here, the abstract class of type coords:RefLocation playing the role coords:TimeFrame.refDirection 
 within the class coords:TimeSys will be replaced with an instance of type coords:StdRefLocation.
+
 > If any of the given information is invalid or incoherent within the model, a warning message will be displayed and the [user input](#with-user-input) behavior will be used
 
 If you need help consider running the following command:

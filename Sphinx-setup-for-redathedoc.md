@@ -1,7 +1,7 @@
 ```shell
 mkdir docs
 cd docs
-sphinx-quickstart #answer no for for separate folders
+sphinx-quickstart #answer no for separate folders
 ```
 
 edit docs/source/conf.py

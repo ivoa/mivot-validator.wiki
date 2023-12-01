@@ -12,3 +12,5 @@ https://blog.readthedocs.com/migrate-configuration-v2/
 ```shell
 sphinx-apidoc --ext-autodoc ../mivot_validator -o source -f
 ```
+
+- https://realpython.com/pypi-publish-python-package/
